@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arvo · IA para pagamentos indevidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --vinho:   #902B29;
+      --vinho-deep: #6B1B1A;
+      --preto:   #0D0D10;
+      --preto-2: #141418;
+      --preto-3: #1C1C22;
+      --brasa:   #FF4A2E;
+      --marfim:  #F0EFEB;
+      --aco:     #6B6B72;
+      --rosa:    #E5C8C5;
+      --marfim-dim: rgba(240,239,235,0.55);
+      --marfim-ghost: rgba(240,239,235,0.08);
+
+      --font: 'Manrope', system-ui, sans-serif;
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+    }
+
+    /* ── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--marfim);
+      color: var(--preto);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ──────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px;
+    }
+
+    /* ── NAVIGATION ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(13,13,16,0.20);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid rgba(242,237,226,0.06);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-wordmark {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--marfim);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--aco);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--marfim); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--marfim-dim);
+      background: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--marfim); }
+
+    .btn-primary {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--marfim);
+      background: var(--vinho);
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #a83230;
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: url('brand.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dark overlay for readability */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        rgba(13,13,16,0.65),
+        radial-gradient(ellipse 80% 60% at 50% 20%, rgba(144,43,41,0.45) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 20% 60%, rgba(255,74,46,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 70%, rgba(144,43,41,0.14) 0%, transparent 55%);
+      pointer-events: none;
+      animation: auroraShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      0%   { opacity: 1;    transform: scale(1) translateY(0); }
+      50%  { opacity: 0.85; transform: scale(1.04) translateY(-12px); }
+      100% { opacity: 1;    transform: scale(1) translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brasa);
+      border: 1px solid rgba(255,74,46,0.3);
+      background: rgba(255,74,46,0.08);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brasa);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.2vw, 68px);
+      font-weight: 800;
+      color: var(--marfim);
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      max-width: 820px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em,
+    .hero-word-light {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--vinho);
+      font-weight: 400 !important;
+      font-synthesis: none;
+    }
+
+    .hero h2 {
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 400;
+      color: rgba(242,237,226,0.62);
+      line-height: 1.55;
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    .btn-hero-primary {
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--marfim);
+      background: var(--vinho);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 0 0 rgba(144,43,41,0);
+    }
+
+    .btn-hero-primary:hover {
+      background: #a83230;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(144,43,41,0.4);
+    }
+
+    .btn-hero-secondary {
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(242,237,226,0.7);
+      background: rgba(242,237,226,0.06);
+      border: 1px solid rgba(242,237,226,0.12);
+      padding: 14px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(242,237,226,0.1);
+      color: var(--marfim);
+    }
+
+    /* ── CONSOLE PREVIEW ─────────────────────────────────── */
+    .console-preview {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      background: rgba(20,20,24,0.9);
+      border: 1px solid rgba(242,237,226,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(144,43,41,0.15);
+    }
+
+    .console-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(242,237,226,0.06);
+      background: rgba(13,13,16,0.8);
+    }
+
+    .console-path {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--aco);
+    }
+
+    .console-path span { color: var(--marfim); }
+
+    .console-live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--brasa);
+      border: 1px solid rgba(255,74,46,0.3);
+      background: rgba(255,74,46,0.1);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brasa);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .console-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid rgba(242,237,226,0.06);
+    }
+
+    .metric-cell {
+      padding: 20px 24px;
+      border-right: 1px solid rgba(242,237,226,0.06);
+    }
+
+    .metric-cell:last-child { border-right: none; }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aco);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--marfim);
+      line-height: 1;
+    }
+
+    .metric-value.accent { color: var(--brasa); }
+
+    .metric-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--aco);
+      margin-top: 4px;
+    }
+
+    .console-chart {
+      padding: 20px 24px;
+      position: relative;
+      height: 120px;
+      overflow: hidden;
+    }
+
+    .chart-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aco);
+      margin-bottom: 12px;
+    }
+
+    .chart-line {
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      right: 24px;
+    }
+
+    .chart-amount {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--marfim);
+    }
+
+    .chart-amount span { color: var(--brasa); }
+
+    .console-alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(255,74,46,0.07);
+      border-top: 1px solid rgba(255,74,46,0.15);
+    }
+
+    .alert-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(242,237,226,0.7);
+    }
+
+    .alert-text strong { color: var(--brasa); }
+
+    .alert-amount {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brasa);
+    }
+
+    /* ── SOCIAL PROOF STRIP ─────────────────────────────── */
+    .proof-strip {
+      background: var(--marfim);
+      border-top: 1px solid rgba(13,13,16,0.08);
+      border-bottom: 1px solid rgba(13,13,16,0.08);
+      padding: 32px 0 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .proof-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aco);
+      text-align: center;
+    }
+
+    .proof-track-wrapper {
+      width: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+    .proof-track {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+
+    .proof-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .proof-logo-item {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(13,13,16,0.35);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      min-width: 140px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13,13,16,0.05);
+      border: 1px solid rgba(13,13,16,0.08);
+      border-radius: 8px;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION WRAPPER ─────────────────────────────────── */
+    .section {
+      padding: 100px 40px;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vinho);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--preto);
+      max-width: 640px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--vinho);
+      font-weight: 400;
+    }
+
+    .section-body {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--aco);
+      max-width: 520px;
+      margin-top: 20px;
+    }
+
+    /* ── STATS ROW ───────────────────────────────────────── */
+    .stats-header-label {
+      max-width: 1160px;
+      margin: 0 auto 48px;
+      font-size: clamp(16px, 1.6vw, 20px);
+      font-weight: 500;
+      color: var(--marfim);
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    .stats-section {
+      background: var(--preto);
+      background-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(144,43,41,0.18) 0%, transparent 65%);
+      padding: 80px 40px;
+    }
+
+    .stats-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-cell {
+      padding: 48px 40px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border: 1px solid rgba(240,239,235,0.10);
+      border-radius: 20px;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);
+    }
+
+    .stat-number {
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--marfim);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-number .accent { color: var(--brasa); }
+
+    .stat-desc {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--aco);
+      line-height: 1.5;
+    }
+
+    /* ── HOW IT WORKS ─────────────────────────────────────── */
+    .how-section {
+      padding: 100px 40px;
+      background: var(--marfim);
+    }
+
+    .how-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .how-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .step-card {
+      background: white;
+      border: 1px solid rgba(13,13,16,0.07);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(13,13,16,0.08);
+    }
+
+    .step-number {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--aco);
+      margin-bottom: 20px;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(144,43,41,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .step-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--vinho);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--preto);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--aco);
+    }
+
+    /* ── AGENTS SECTION ─────────────────────────────────── */
+    .agents-section {
+      background: var(--preto);
+      padding: 100px 40px;
+    }
+
+    .agents-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .agents-copy .section-title { color: var(--marfim); }
+    .agents-copy .section-body { color: var(--aco); }
+
+    .agents-bullets {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .agents-bullets li {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--aco);
+      line-height: 1.55;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .agents-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--vinho);
+      font-weight: 700;
+    }
+
+    .agents-panel {
+      background: var(--preto-3);
+      border: 1px solid rgba(242,237,226,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(242,237,226,0.06);
+      background: rgba(13,13,16,0.5);
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aco);
+    }
+
+    .agent-list {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .agent-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(242,237,226,0.03);
+      border: 1px solid rgba(242,237,226,0.06);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .agent-item.active {
+      border-color: rgba(144,43,41,0.4);
+      background: rgba(144,43,41,0.06);
+    }
+
+    .agent-item.running {
+      border-color: rgba(255,74,46,0.3);
+      background: rgba(255,74,46,0.04);
+    }
+
+    .agent-status {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .agent-status.idle    { background: var(--aco); }
+    .agent-status.active  { background: var(--vinho); animation: pulse 1.5s infinite; }
+    .agent-status.running { background: var(--brasa); animation: pulse 1s infinite; }
+    .agent-status.done    { background: #4CAF82; }
+
+    .agent-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--marfim);
+      flex: 1;
+    }
+
+    .agent-task {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--aco);
+    }
+
+    .agent-progress {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--vinho), var(--brasa));
+      border-radius: 0 2px 2px 0;
+      animation: progress-bar 3s ease-in-out infinite;
+    }
+
+    @keyframes progress-bar {
+      0%   { width: 0%; opacity: 1; }
+      70%  { width: 85%; opacity: 1; }
+      100% { width: 100%; opacity: 0; }
+    }
+
+    .panel-footer {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(242,237,226,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-footer-label {
+      font-size: 11px;
+      color: var(--aco);
+      font-weight: 500;
+    }
+
+    .panel-footer-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brasa);
+    }
+
+    /* ── FEATURES GRID ─────────────────────────────────── */
+    .features-section {
+      padding: 100px 40px;
+      background: var(--marfim);
+    }
+
+    .features-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .features-header .section-title {
+      max-width: 100%;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid rgba(13,13,16,0.07);
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(13,13,16,0.06);
+    }
+
+    .feature-card.highlight {
+      background: var(--vinho);
+      border-color: transparent;
+    }
+
+    .feature-card.highlight .feature-title,
+    .feature-card.highlight .feature-desc { color: rgba(242,237,226,0.85); }
+
+    .feature-card.highlight .feature-title { color: var(--marfim); }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(144,43,41,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-card.highlight .feature-icon {
+      background: rgba(242,237,226,0.12);
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--vinho);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .feature-card.highlight .feature-icon svg { stroke: var(--marfim); }
+
+    .feature-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--preto);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--aco);
+    }
+
+    /* ── INTEGRAÇÃO ─────────────────────────────────────── */
+    .integration-section {
+      padding: 100px 40px;
+      background: var(--marfim);
+    }
+
+    .integration-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .integration-header {
+      margin-bottom: 72px;
+    }
+
+    .integration-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative;
+    }
+
+    /* linha conectora base */
+    .integration-steps::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      right: calc(100% / 3 - 22px);
+      height: 2px;
+      background: rgba(144,43,41,0.15);
+      z-index: 0;
+      border-radius: 2px;
+    }
+
+    /* pulso animado viajando sobre a linha */
+    .integration-steps::after {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      right: calc(100% / 3 - 22px);
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        transparent 20%,
+        var(--vinho) 50%,
+        transparent 80%,
+        transparent 100%
+      );
+      background-size: 40% 100%;
+      background-repeat: no-repeat;
+      background-position: -40% 0;
+      animation: line-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      z-index: 1;
+      border-radius: 2px;
+    }
+
+    @keyframes line-pulse {
+      0%   { background-position: -40% 0; }
+      100% { background-position: 140% 0; }
+    }
+
+    .integration-step {
+      padding-right: 48px;
+    }
+
+    .integration-step:last-child {
+      padding-right: 0;
+    }
+
+    .integration-step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--vinho);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--marfim);
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .integration-step-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--preto);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .integration-step-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--aco);
+      line-height: 1.65;
+    }
+
+    /* ── TESTIMONIALS ───────────────────────────────────── */
+    .testimonials-section {
+      padding: 100px 40px;
+      background: var(--preto);
+      background-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(144,43,41,0.15) 0%, transparent 65%);
+    }
+
+    .testimonials-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .testimonials-header {
+      margin-bottom: 56px;
+    }
+
+    .testimonials-header .section-title { color: var(--marfim); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border: 1px solid rgba(240,239,235,0.10);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);
+    }
+
+    .card-person {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .person-photo {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--vinho-deep);
+      border: 2px solid rgba(144,43,41,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: rgba(242,237,226,0.35);
+      font-family: var(--font);
+    }
+
+    .person-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .person-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .author-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--marfim);
+    }
+
+    .author-role {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--aco);
+      line-height: 1.45;
+    }
+
+    .quote-text {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(242,237,226,0.72);
+      border-top: 1px solid rgba(242,237,226,0.07);
+      padding-top: 24px;
+      margin: 0;
+    }
+
+    /* ── CTA SECTION ────────────────────────────────────── */
+    .cta-section {
+      padding: 100px 40px;
+      background: var(--marfim);
+    }
+
+    .cta-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--preto);
+      border-radius: 24px;
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(ellipse 70% 80% at 0% 50%, rgba(144,43,41,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--marfim);
+      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title em {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--vinho);
+      font-weight: 400;
+    }
+
+    .cta-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--aco);
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .btn-cta-primary {
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--marfim);
+      background: var(--vinho);
+      border: none;
+      padding: 16px 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-cta-primary:hover {
+      background: #a83230;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(144,43,41,0.4);
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: var(--aco);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--preto);
+      border-top: 1px solid rgba(242,237,226,0.06);
+      padding: 60px 40px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--aco);
+      margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aco);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(242,237,226,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--marfim); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid rgba(242,237,226,0.06);
+    }
+
+    .footer-legal {
+      font-size: 12px;
+      color: rgba(242,237,226,0.25);
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 12px;
+    }
+
+    .compliance-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--aco);
+      border: 1px solid rgba(242,237,226,0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+
+      .hero { padding: 100px 20px 60px; }
+
+      .console-metrics { grid-template-columns: 1fr; }
+      .metric-cell { border-right: none; border-bottom: 1px solid rgba(242,237,226,0.06); }
+
+      .stats-inner { grid-template-columns: 1fr; }
+
+      .how-header { grid-template-columns: 1fr; gap: 32px; }
+      .how-steps { grid-template-columns: repeat(2, 1fr); }
+
+      .agents-inner { grid-template-columns: 1fr; }
+
+      .features-grid { grid-template-columns: 1fr; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .cta-inner {
+        grid-template-columns: 1fr;
+        padding: 48px 32px;
+      }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+
+      .section { padding: 60px 20px; }
+      .how-section, .agents-section, .features-section,
+      .testimonials-section, .cta-section { padding: 60px 20px; }
+      .stats-section { padding: 60px 20px; }
+    }
+
+    /* ── MODAL ──────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13,13,16,0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-box {
+      background: var(--preto-2);
+      border: 1px solid rgba(240,239,235,0.10);
+      border-radius: 24px;
+      padding: 48px;
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      transform: translateY(20px);
+      transition: transform 0.25s ease;
+    }
+    .modal-overlay.active .modal-box {
+      transform: translateY(0);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 20px;
+      background: none;
+      border: none;
+      color: var(--aco);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      font-family: var(--font);
+    }
+    .modal-close:hover {
+      color: var(--marfim);
+      background: rgba(255,255,255,0.06);
+    }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--marfim);
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .modal-sub {
+      font-size: 14px;
+      color: var(--aco);
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    /* ── HUBSPOT FORM OVERRIDES ─────────────────────────── */
+    #hs-form-container .hs-form-field { margin-bottom: 16px; }
+    #hs-form-container input[type="text"],
+    #hs-form-container input[type="email"],
+    #hs-form-container input[type="tel"],
+    #hs-form-container input[type="number"],
+    #hs-form-container textarea,
+    #hs-form-container select {
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  </style>
+  <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 947 368" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:26px;width:auto;">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M189.526 6.05698C175.538 -2.01899 158.304 -2.01899 144.315 6.05698L22.6059 76.3234C8.61726 84.3994 0 99.3245 0 115.476V255.702C0 271.855 8.61728 286.78 22.6059 294.855L144.315 365.121C146.242 366.234 148.231 367.194 150.264 368V259.288L109.604 235.459C108.648 235.027 107.681 234.456 106.728 233.775L106.46 233.617L106.464 233.583C102.29 230.5 98.4002 225.306 96.7309 220.117C95.4984 216.285 95.0691 212.595 96.1585 209.758C96.3722 209.201 96.6033 208.703 96.8492 208.259C99.5485 203.382 104.889 203.496 109.812 206.999L150.264 230.28V189.005C150.264 179.15 158.254 171.159 168.111 171.159C177.967 171.159 185.957 179.15 185.957 189.005V297.471L235.91 268.717C240.833 265.214 246.172 265.102 248.871 269.977C249.118 270.424 249.35 270.921 249.561 271.478C250.651 274.313 250.223 278.003 248.99 281.835C246.898 288.336 241.321 294.846 236.068 297.201L185.957 326.54V368C187.167 367.439 188.358 366.821 189.526 366.144L311.236 294.855C325.225 286.78 333.842 271.855 333.842 255.702V115.476C333.842 99.3245 325.225 84.3994 311.236 76.3234L189.526 6.05698ZM274.456 269.907C269.844 277.826 262.013 281.864 256.966 278.925C251.917 275.987 251.563 267.184 256.175 259.264C260.785 251.343 268.616 247.305 273.664 250.245C278.714 253.185 279.067 261.986 274.456 269.907Z" fill="#F0EFEB"/>
+        <path d="M440.672 267.636L484.484 100.363H539.248L583.06 267.636H550.677L541.629 230.836H482.103L473.055 267.636H440.672ZM489.484 201.683H534.248L514.009 120.197H509.723L489.484 201.683Z" fill="#F0EFEB"/>
+        <path d="M605.153 267.636V149.111H634.679V162.493H638.965C640.711 157.714 643.568 154.209 647.536 151.979C651.664 149.749 656.426 148.633 661.823 148.633H676.109V175.397H661.347C653.727 175.397 647.457 177.468 642.536 181.61C637.615 185.593 635.155 191.806 635.155 200.249V267.636H605.153Z" fill="#F0EFEB"/>
+        <path d="M725.513 267.636L687.892 149.111H719.798L747.18 245.652H751.466L778.848 149.111H810.755L773.134 267.636H725.513Z" fill="#F0EFEB"/>
+        <path d="M885.092 270.981C873.346 270.981 862.79 268.592 853.424 263.813C844.059 259.033 836.677 252.104 831.28 243.023C825.883 233.943 823.185 223.03 823.185 210.285V206.462C823.185 193.717 825.883 182.805 831.28 173.724C836.677 164.644 844.059 157.714 853.424 152.935C862.79 148.155 873.346 145.766 885.092 145.766C896.839 145.766 907.395 148.155 916.76 152.935C926.126 157.714 933.507 164.644 938.904 173.724C944.302 182.805 947 193.717 947 206.462V210.285C947 223.03 944.302 233.943 938.904 243.023C933.507 252.104 926.126 259.033 916.76 263.813C907.395 268.592 896.839 270.981 885.092 270.981ZM885.092 244.218C894.299 244.218 901.919 241.271 907.951 235.376C913.983 229.323 916.999 220.72 916.999 209.568V207.179C916.999 196.027 913.983 187.504 907.951 181.61C902.077 175.556 894.458 172.529 885.092 172.529C875.885 172.529 868.266 175.556 862.234 181.61C856.202 187.504 853.186 196.027 853.186 207.179V209.568C853.186 220.72 856.202 229.323 862.234 235.376C868.266 241.271 875.885 244.218 885.092 244.218Z" fill="#F0EFEB"/>
+      </svg>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#agentes">Agentes</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <button class="btn-ghost">Entrar</button>
+      <button class="btn-primary" onclick="openModal()">Agendar PoV</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────────────────── -->
+  <section class="hero">
+    <h1>IA para integridade de<br /><span class="hero-word-light">pagamentos em saúde.</span></h1>
+
+    <h2>
+      A IA da Arvo analisa 100% das contas médicas, identificando pagamentos indevidos
+      com a precisão que a análise manual não alcança.
+    </h2>
+
+    <div class="hero-actions">
+      <button class="btn-hero-primary" onclick="openModal()">Agendar um PoV</button>
+      <button class="btn-hero-secondary" onclick="openModal()">Ver como funciona →</button>
+    </div>
+  </section>
+
+  <!-- ── SOCIAL PROOF STRIP ─────────────────────────────── -->
+  <div class="proof-strip">
+    <span class="proof-label">Confiado por operadoras em todo o Brasil</span>
+    <div class="proof-track-wrapper">
+      <div class="proof-track">
+        <span class="proof-logo-item">Bradesco Saúde</span>
+        <span class="proof-logo-item">Unimed</span>
+        <span class="proof-logo-item">Hapvida</span>
+        <span class="proof-logo-item">Notre Dame</span>
+        <span class="proof-logo-item">SulAmérica</span>
+        <span class="proof-logo-item">Amil</span>
+        <span class="proof-logo-item">Prevent Senior</span>
+        <span class="proof-logo-item">Cassi</span>
+        <!-- duplicado para loop seamless -->
+        <span class="proof-logo-item">Bradesco Saúde</span>
+        <span class="proof-logo-item">Unimed</span>
+        <span class="proof-logo-item">Hapvida</span>
+        <span class="proof-logo-item">Notre Dame</span>
+        <span class="proof-logo-item">SulAmérica</span>
+        <span class="proof-logo-item">Amil</span>
+        <span class="proof-logo-item">Prevent Senior</span>
+        <span class="proof-logo-item">Cassi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STATS ─────────────────────────────────────────── -->
+  <section class="stats-section" id="resultados">
+    <div class="stats-header-label">O desperdício em saúde é sistêmico. E recuperável.</div>
+    <div class="stats-inner">
+      <div class="stat-cell">
+        <div class="stat-number">R$<span class="accent">200bi</span></div>
+        <div class="stat-desc">de despesa assistencial processada</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">R$<span class="accent">1,8bi</span></div>
+        <div class="stat-desc">de economia identificada em 2025</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number"><span class="accent">+25%</span></div>
+        <div class="stat-desc">de custo evitado em 6 meses após implantação dos agentes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ─────────────────────────────────── -->
+  <section class="how-section" id="como-funciona">
+    <div class="how-inner">
+      <div class="how-header">
+        <div style="grid-column: 1 / -1;">
+          <span class="section-tag">Diferenciais</span>
+          <h2 class="section-title">IA <em>construída</em> para<br />consistência, escala e explicabilidade</h2>
+        </div>
+      </div>
+
+      <div class="how-steps">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 9h6M9 12h6M9 15h4"/></svg>
+          </div>
+          <div class="step-title">Análise exaustiva, em qualquer escala</div>
+          <div class="step-desc">Avalia 100% das contas médicas, cruzando dados, regras de negócio e exceções com profundidade e velocidade inalcançável na análise manual.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M5 12a7 7 0 1014 0A7 7 0 005 12z"/></svg>
+          </div>
+          <div class="step-title">Decisões consistentes e padronizadas</div>
+          <div class="step-desc">Identifica precedentes e compara casos similares, reduzindo variações e fortalecendo a segurança técnica da operação.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="step-title">Detecção de padrões de risco</div>
+          <div class="step-desc">Mapeia comportamentos atípicos e correlações inesperadas que indicam risco, permitindo agir antes que a perda aconteça.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="step-title">Conformidade contratual e regulatória</div>
+          <div class="step-desc">Aplica automaticamente as regras específicas de cada operadora e rede, garantindo aderência e precisão técnica.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AGENTS SECTION ─────────────────────────────────── -->
+  <section class="agents-section" id="agentes">
+    <div class="agents-inner">
+      <div class="agents-copy">
+        <span class="section-tag">Smart Agents da Arvo</span>
+        <h2 class="section-title">Muito além de<br /><em>regras prontas.</em></h2>
+        <p class="section-body">Cada um dos +70 Smart Agents é especialista em um tipo de irregularidade, e todos atuam em paralelo.</p>
+        <ul class="agents-bullets">
+          <li>Enxergam o comportamento por trás da cobrança, não a guia isolada</li>
+          <li>Analisam histórico completo do paciente, não evento a evento</li>
+          <li>Aprendem com cada desfecho, se tornando mais precisos a cada análise</li>
+        </ul>
+      </div>
+
+      <div class="agents-panel">
+        <div class="panel-header">
+          <span class="panel-title">Agentes · Rodando agora</span>
+          <div class="console-live-badge" style="font-size:10px; padding:3px 8px;">
+            <span class="live-dot"></span> LIVE
+          </div>
+        </div>
+
+        <div class="agent-list">
+          <div class="agent-item running">
+            <div class="agent-status running"></div>
+            <div>
+              <div class="agent-name">Agente Pertinência de Materiais</div>
+              <div class="agent-task">Verificando comportamento histórico para indicar custos não pertinentes · 1.284 contas</div>
+            </div>
+            <div class="agent-progress" style="animation-delay: 0s;"></div>
+          </div>
+
+          <div class="agent-item active">
+            <div class="agent-status active"></div>
+            <div>
+              <div class="agent-name">Agente Sobreposição de Procedimentos</div>
+              <div class="agent-task">Cruzando informações de cobrança simultânea de procedimentos na mesma fatura</div>
+            </div>
+            <div class="agent-progress" style="animation-delay: 0.8s;"></div>
+          </div>
+
+          <div class="agent-item running">
+            <div class="agent-status running"></div>
+            <div>
+              <div class="agent-name">Agente Reexecução de SADT</div>
+              <div class="agent-task">Analisando tempo de reexecução do procedimento × TUSS</div>
+            </div>
+            <div class="agent-progress" style="animation-delay: 1.6s;"></div>
+          </div>
+
+          <div class="agent-item active">
+            <div class="agent-status active"></div>
+            <div>
+              <div class="agent-name">Agente Conformidade de Taxa de Sala</div>
+              <div class="agent-task">Verificando compatibilidade taxas de sala x porte anestésico</div>
+            </div>
+            <div class="agent-progress" style="animation-delay: 0.4s;"></div>
+          </div>
+
+          <div class="agent-item" style="opacity:0.5;">
+            <div class="agent-status done"></div>
+            <div>
+              <div class="agent-name">Agente Adequação ao Rol ANS</div>
+              <div class="agent-task">Concluído · 12 flags gerados</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <span class="panel-footer-label">Total evitado hoje</span>
+          <span class="panel-footer-value">R$ 847.320</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTEGRAÇÃO ───────────────────────────────────────── -->
+  <section class="integration-section">
+    <div class="integration-inner">
+      <div class="integration-header">
+        <span class="section-tag">Integração</span>
+        <h2 class="section-title">Resultados em <em>semanas,</em><br />sem trocar de <em>sistema.</em></h2>
+      </div>
+
+      <div class="integration-steps">
+        <div class="integration-step">
+          <div class="integration-step-num">01</div>
+          <div class="integration-step-body">
+            <div class="integration-step-title">Integração</div>
+            <div class="integration-step-desc">Conexão plug &amp; play ao ERP da operadora, com suporte dedicado ao cliente.</div>
+          </div>
+        </div>
+
+        <div class="integration-step">
+          <div class="integration-step-num">02</div>
+          <div class="integration-step-body">
+            <div class="integration-step-title">Imersão na operação</div>
+            <div class="integration-step-desc">Os Smart Agents são calibrados às regras, contratos e particularidades da sua operação.</div>
+          </div>
+        </div>
+
+        <div class="integration-step">
+          <div class="integration-step-num">03</div>
+          <div class="integration-step-body">
+            <div class="integration-step-title">Economia em semanas</div>
+            <div class="integration-step-desc">A análise em escala identifica pagamentos indevidos e gera economia desde as primeiras semanas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ──────────────────────────────────── -->
+  <section class="testimonials-section">
+    <div class="testimonials-inner">
+      <div class="testimonials-header">
+        <span class="section-tag">A opinião de quem usa</span>
+        <h2 class="section-title" style="color: var(--marfim);">O que dizem as <em>lideranças</em><br />do setor.</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="card-person">
+            <div class="person-photo">
+              <!-- substituir por: <img src="foto-marcos.jpg" alt="Marcos Lima"> -->
+            </div>
+            <div class="person-info">
+              <div class="author-name">Anderson Ferreira</div>
+              <div class="author-role">Diretor Presidente<br />Cemig Saúde</div>
+            </div>
+          </div>
+          <p class="quote-text">
+            A Arvo encontrou em uma semana o que nossa equipe levava três meses
+            para cobrir. A paralização dos agentes muda completamente a escala da auditoria.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="card-person">
+            <div class="person-photo">
+              <!-- substituir por: <img src="foto-carla.jpg" alt="Carla Fonseca"> -->
+            </div>
+            <div class="person-info">
+              <div class="author-name">Regina Mello</div>
+              <div class="author-role">Gerente Executiva de Saúde<br />Vivest</div>
+            </div>
+          </div>
+          <p class="quote-text">
+            Os sinais chegam com evidência clínica. Meu time não fica discutindo se é glosa —
+            eles já têm o argumento na mão. Isso reduziu o retrabalho em mais de 60%.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="card-person">
+            <div class="person-photo">
+              <!-- substituir por: <img src="foto-ricardo.jpg" alt="Ricardo Souza"> -->
+            </div>
+            <div class="person-info">
+              <div class="author-name">Paulo Jorge Cardoso</div>
+              <div class="author-role">Diretor Técnico<br />Athena</div>
+            </div>
+          </div>
+          <p class="quote-text">
+            Implantamos em dois meses. No terceiro mês já tínhamos recuperado o investimento.
+            A acurácia dos agentes de OPME especificamente é impressionante.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────── -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div>
+        <h2 class="cta-title">Transforme ruído<br />em <em>decisão.</em></h2>
+        <p class="cta-subtitle">Fale com um especialista e veja o potencial de economia identificado pela Arvo na sua operação.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-cta-primary" onclick="openModal()">Agendar PoV gratuito</button>
+        <span class="cta-note">Sem compromisso · Resposta em até 24h</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="nav-logo" style="text-decoration:none;">
+            <svg viewBox="0 0 947 368" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:26px;width:auto;">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M189.526 6.05698C175.538 -2.01899 158.304 -2.01899 144.315 6.05698L22.6059 76.3234C8.61726 84.3994 0 99.3245 0 115.476V255.702C0 271.855 8.61728 286.78 22.6059 294.855L144.315 365.121C146.242 366.234 148.231 367.194 150.264 368V259.288L109.604 235.459C108.648 235.027 107.681 234.456 106.728 233.775L106.46 233.617L106.464 233.583C102.29 230.5 98.4002 225.306 96.7309 220.117C95.4984 216.285 95.0691 212.595 96.1585 209.758C96.3722 209.201 96.6033 208.703 96.8492 208.259C99.5485 203.382 104.889 203.496 109.812 206.999L150.264 230.28V189.005C150.264 179.15 158.254 171.159 168.111 171.159C177.967 171.159 185.957 179.15 185.957 189.005V297.471L235.91 268.717C240.833 265.214 246.172 265.102 248.871 269.977C249.118 270.424 249.35 270.921 249.561 271.478C250.651 274.313 250.223 278.003 248.99 281.835C246.898 288.336 241.321 294.846 236.068 297.201L185.957 326.54V368C187.167 367.439 188.358 366.821 189.526 366.144L311.236 294.855C325.225 286.78 333.842 271.855 333.842 255.702V115.476C333.842 99.3245 325.225 84.3994 311.236 76.3234L189.526 6.05698ZM274.456 269.907C269.844 277.826 262.013 281.864 256.966 278.925C251.917 275.987 251.563 267.184 256.175 259.264C260.785 251.343 268.616 247.305 273.664 250.245C278.714 253.185 279.067 261.986 274.456 269.907Z" fill="#F0EFEB"/>
+              <path d="M440.672 267.636L484.484 100.363H539.248L583.06 267.636H550.677L541.629 230.836H482.103L473.055 267.636H440.672ZM489.484 201.683H534.248L514.009 120.197H509.723L489.484 201.683Z" fill="#F0EFEB"/>
+              <path d="M605.153 267.636V149.111H634.679V162.493H638.965C640.711 157.714 643.568 154.209 647.536 151.979C651.664 149.749 656.426 148.633 661.823 148.633H676.109V175.397H661.347C653.727 175.397 647.457 177.468 642.536 181.61C637.615 185.593 635.155 191.806 635.155 200.249V267.636H605.153Z" fill="#F0EFEB"/>
+              <path d="M725.513 267.636L687.892 149.111H719.798L747.18 245.652H751.466L778.848 149.111H810.755L773.134 267.636H725.513Z" fill="#F0EFEB"/>
+              <path d="M885.092 270.981C873.346 270.981 862.79 268.592 853.424 263.813C844.059 259.033 836.677 252.104 831.28 243.023C825.883 233.943 823.185 223.03 823.185 210.285V206.462C823.185 193.717 825.883 182.805 831.28 173.724C836.677 164.644 844.059 157.714 853.424 152.935C862.79 148.155 873.346 145.766 885.092 145.766C896.839 145.766 907.395 148.155 916.76 152.935C926.126 157.714 933.507 164.644 938.904 173.724C944.302 182.805 947 193.717 947 206.462V210.285C947 223.03 944.302 233.943 938.904 243.023C933.507 252.104 926.126 259.033 916.76 263.813C907.395 268.592 896.839 270.981 885.092 270.981ZM885.092 244.218C894.299 244.218 901.919 241.271 907.951 235.376C913.983 229.323 916.999 220.72 916.999 209.568V207.179C916.999 196.027 913.983 187.504 907.951 181.61C902.077 175.556 894.458 172.529 885.092 172.529C875.885 172.529 868.266 175.556 862.234 181.61C856.202 187.504 853.186 196.027 853.186 207.179V209.568C853.186 220.72 856.202 229.323 862.234 235.376C868.266 241.271 875.885 244.218 885.092 244.218Z" fill="#F0EFEB"/>
+            </svg>
+          </a>
+          <p class="footer-brand-desc">
+            Inteligência artificial que cuida da saúde da operadora.<br />Dados que geram valor. Decisões que geram impacto.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Produto</div>
+          <ul class="footer-links">
+            <li><a href="#">Como funciona</a></li>
+            <li><a href="#">Agentes</a></li>
+            <li><a href="#">Console</a></li>
+            <li><a href="#">Integrações</a></li>
+            <li><a href="#">Segurança</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Empresa</div>
+          <ul class="footer-links">
+            <li><a href="#">Sobre a Arvo</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Carreiras</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <ul class="footer-links">
+            <li><a href="#">Privacidade</a></li>
+            <li><a href="#">Termos de uso</a></li>
+            <li><a href="#">LGPD</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-legal">© 2026 Arvo Inteligência em Saúde. Todos os direitos reservados.</span>
+        <div class="footer-badges">
+          <span class="compliance-badge">LGPD</span>
+          <span class="compliance-badge">ANS</span>
+          <span class="compliance-badge">TISS</span>
+          <span class="compliance-badge">ISO 27001</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── MODAL CONTATO ──────────────────────────────────── -->
+  <div id="contact-modal" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+      <p class="modal-title">Entre em contato com um especialista</p>
+      <p class="modal-sub">Preencha o formulário para receber um contato em até 24 horas</p>
+      <div id="hs-form-container"></div>
+    </div>
+  </div>
+
+  <script>
+    function initHubspotForm() {
+      if (window.hbspt) {
+        hbspt.forms.create({
+          portalId: "40201694",
+          formId: "7e779449-1a18-48da-9f38-a5938cff0b9f",
+          region: "na1",
+          target: "#hs-form-container"
+        });
+      } else {
+        setTimeout(initHubspotForm, 150);
+      }
+    }
+    initHubspotForm();
+
+    function openModal() {
+      document.getElementById('contact-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('contact-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('contact-modal')) closeModal();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>

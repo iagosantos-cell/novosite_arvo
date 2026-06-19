@@ -1,0 +1,34 @@
+ARVO — SITE 2026 (repaginação)
+================================
+
+Este pacote contém o site da Arvo repaginado, com 10 páginas.
+
+/ (raiz) — PÁGINAS PRONTAS (standalone, funcionam offline)
+  index.html .............. Home (cópia de Home.html)
+  Home.html
+  SobreArvo.html .......... Sobre nós > Sobre a Arvo
+  Carreiras.html .......... Sobre nós > Carreiras
+  MateriaisRicos.html ..... Conteúdos > Materiais Ricos (com filtro)
+  Cases.html .............. Conteúdos > Cases de Sucesso
+  Artigos.html ............ Conteúdos > Artigos
+  ArtigoExemplo.html ...... Exemplo de artigo aberto
+  Autogestao.html ......... Modelos > Autogestão
+  MedicinaGrupo.html ...... Modelos > Medicina de Grupo
+  Cooperativas.html ....... Modelos > Cooperativas
+
+  - Fontes (Space Grotesk, Playfair Display) e imagens estão EMBUTIDAS
+    em cada arquivo — basta abrir no navegador (duplo clique).
+  - Os links do menu navegam entre as páginas desta mesma pasta.
+  - Observação: os depoimentos são players do YouTube (embeds); só
+    reproduzem com conexão à internet. O resto funciona 100% offline.
+
+/_source — CÓDIGO-FONTE EDITÁVEL (Design Components)
+  *.dc.html ............... uma página por arquivo (Nav e Footer são
+                            componentes compartilhados)
+  support.js .............. runtime dos Design Components
+  assets/brand.jpg ........ imagem do hero da Home
+  Para editar e visualizar os .dc.html é necessário servir a pasta por
+  um servidor local (ex.: "npx serve") — eles usam fetch em runtime.
+
+TIPOGRAFIA: Space Grotesk + Playfair Display (itálico nas palavras-chave)
+CORES: vinho #902B29 · preto #0D0D10 · marfim #F0EFEB · brasa #FF4A2E

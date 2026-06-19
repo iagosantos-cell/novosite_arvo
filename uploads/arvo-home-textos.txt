@@ -1,0 +1,220 @@
+================================================================
+ARVO · HOME PAGE — MAPA DE CONTEÚDO
+Arquivo: home-page-new-2026.html
+================================================================
+Edite os textos abaixo e me envie o arquivo de volta para aplicar
+as mudanças no HTML. Não altere as linhas que começam com "##".
+================================================================
+
+
+## NAV ─────────────────────────────────────────────────────────
+
+LINK 1:       Como funciona
+LINK 2:       Agentes
+LINK 3:       Resultados
+LINK 4:       Sobre
+BTN ENTRAR:   Entrar
+BTN CTA:      Agendar PoV
+
+
+## HERO (tela inicial) ─────────────────────────────────────────
+
+H1 LINHA 1:   IA para integridade de 
+H1 LINHA 2:   pagamentos em saúde
+              (nota: "integridade de pagamentos." aparece em itálico, peso normal, cor vinho)
+
+SUBTEXT:      A IA da Arvo analisa 100% das contas médicas, identificando pagamentos indevidos 
+com a precisão que a análise manual não alcança
+
+BTN PRIMÁRIO: Agendar um PoV
+BTN SECUNDÁRIO: Ver como funciona →
+
+
+## FAIXA DE PROVA SOCIAL ───────────────────────────────────────
+
+LABEL:        Confiado por operadoras em todo o Brasil
+
+LOGO 1:       Bradesco Saúde
+LOGO 2:       Unimed
+LOGO 3:       Hapvida
+LOGO 4:       Notre Dame
+LOGO 5:       SulAmérica
+
+
+## BIG NUMBERS (seção de resultados) ───────────────────────────
+LABEL:        O desperdício em saúde é sistêmico. E recuperável. 
+
+NÚMERO 1:     R$200bi
+DESCRIÇÃO 1:  de despesa assistencial processada
+
+NÚMERO 2:     R$1,8bi
+DESCRIÇÃO 2:  de economia identificada em 2025
+
+NÚMERO 3:     +25%
+DESCRIÇÃO 3:  de custo evitado em 6 meses após implantação dos agentes
+
+
+## COMO FUNCIONA (Smart Agents) ────────────────────────────────
+
+TAG:          Diferenciais
+
+H2:           IA construída para consistência, escala e explicabilidade
+              (nota: "construída" aparece em itálico, cor vinho)
+
+--- CARD 01 ---
+TÍTULO:       Análise exaustiva, em qualquer escala
+BODY:         Avalia 100% das contas médicas, cruzando dados, regras de
+              negócio e exceções com profundidade e velocidade inalcançável
+              na análise manual.
+
+--- CARD 02 ---
+TÍTULO:       Decisões consistentes e padronizadas
+BODY:         Identifica precedentes e compara casos similares, reduzindo
+              variações e fortalecendo a segurança técnica da operação.
+
+--- CARD 03 ---
+TÍTULO:       Detecção de padrões de risco
+BODY:         Mapeia comportamentos atípicos e correlações inesperadas que
+              indicam risco, permitindo agir antes que a perda aconteça.
+
+--- CARD 04 ---
+TÍTULO:       Conformidade contratual e regulatória
+BODY:         Aplica automaticamente as regras específicas de cada operadora
+              e rede, garantindo aderência e precisão técnica.
+
+
+## AGENTES (painel ao vivo) ────────────────────────────────────
+
+TAG:          Smart Agents da Arvo
+
+H2 LINHA 1:   Muito além de regras prontas
+SUBTEXT:      Cada um dos +70 Smart Agents é especialista em um tipo de irregularidade, e todos atuam em paralelo
+              (nota: "regras prontas" aparece em itálico, cor vinho)
+
+BODY 1:       Enxergam o comportamento por trás da cobrança, não a guia isolada
+BODY 2:       Analisam histórico completo do paciente, não evento a evento
+BODY 3:       Aprendem com cada desfecho, se tornando mais precisos a cada análise
+
+--- PAINEL LIVE ---
+TÍTULO PAINEL:        Agentes · Rodando agora
+
+AGENTE 1 NOME:        Agente Pertinência de Materiais
+AGENTE 1 TASK:        Verificando comportamento histórico para indicar custos não pertinentes · 1.284 contas
+
+AGENTE 2 NOME:        Agente Sobreposição de Procedimentos
+AGENTE 2 TASK:        Cruzando informações de cobrança simultânea de procedimentos na mesma fatura
+
+AGENTE 3 NOME:        Agente Reexecução de SADT
+AGENTE 3 TASK:        Analisando tempo de reexecução do procedimento × TUSS
+
+AGENTE 4 NOME:        Agente Conformidade de Taxa de Sala
+AGENTE 4 TASK:        Verificando compatibilidade taxas de sala x porte anestésico
+
+AGENTE 5 NOME:        Agente Adequação ao Rol ANS
+AGENTE 5 TASK:        Concluído · 12 flags gerados
+
+RODAPÉ PAINEL LABEL:  Total evitado hoje
+RODAPÉ PAINEL VALOR:  R$ 847.320
+
+
+## INTEGRAÇÃO (fluxo de 3 etapas) ──────────────────────────────
+
+TAG:          Integração
+
+H2 LINHA 1:  Resultados em semanas,
+H2 LINHA 2:  sem trocar de sistema.
+(nota: "semanas" e "sistema" aparecem em itálico, cor vinho)
+
+--- ETAPA 01 ---
+NÚMERO:       01
+TÍTULO:       Integração
+DESC:         Conexão plug & play ao ERP da operadora, com suporte dedicado ao cliente.
+
+--- ETAPA 02 ---
+NÚMERO:       02
+TÍTULO:       Imersão na operação
+DESC:         Os Smart Agents são calibrados às regras, contratos e particularidades da sua operação.
+
+--- ETAPA 03 ---
+NÚMERO:       03
+TÍTULO:       Economia em semanas
+DESC:         A análise em escala identifica pagamentos indevidos e gera economia desde as primeiras semanas.
+
+
+## DEPOIMENTOS ─────────────────────────────────────────────────
+
+TAG:          A opinião de quem usa
+
+H2:           O que dizem as lideranças do setor
+              (nota: "lideranças" aparece em itálico, cor vinho)
+
+--- DEPOIMENTO 1 ---
+FOTO:         [placeholder — inserir foto-marcos.jpg]
+NOME:         Anderson Ferreira
+CARGO:        Diretor Presidente
+EMPRESA:      Cemig Saúde
+QUOTE:        A Arvo encontrou em uma semana o que nossa equipe levava três
+              meses para cobrir. A paralização dos agentes muda completamente
+              a escala da auditoria.
+
+--- DEPOIMENTO 2 ---
+FOTO:         [placeholder — inserir foto-carla.jpg]
+NOME:         Regina Mello
+CARGO:        Gerente Executiva de Saúde
+EMPRESA:      Vivest
+QUOTE:        Os sinais chegam com evidência clínica. Meu time não fica
+              discutindo se é glosa — eles já têm o argumento na mão.
+              Isso reduziu o retrabalho em mais de 60%.
+
+--- DEPOIMENTO 3 ---
+FOTO:         [placeholder — inserir foto-ricardo.jpg]
+NOME:         Paulo Jorge Cardoso 
+CARGO:        Diretor Técnico
+EMPRESA:      Athena
+QUOTE:        Implantamos em dois meses. No terceiro mês já tínhamos
+              recuperado o investimento. A acurácia dos agentes de OPME
+              especificamente é impressionante.
+
+
+## CTA (chamada para ação) ─────────────────────────────────────
+
+H2 LINHA 1:   Transforme ruído
+H2 LINHA 2:   em decisão.
+              (nota: "decisão." aparece em itálico, cor vinho)
+
+SUBTEXT:      Fale com um especialista e veja o potencial de economia
+              identificado pela Arvo na sua operação.
+
+BTN PRIMÁRIO: Agendar PoV gratuito
+NOTA:         Sem compromisso · Resposta em até 24h
+
+
+## FOOTER ──────────────────────────────────────────────────────
+
+TAGLINE:      Inteligência artificial que cuida da saúde da operadora.
+              Dados que geram valor. Decisões que geram impacto.
+
+--- COLUNA: PRODUTO ---
+Como funciona
+Agentes
+Console
+Integrações
+Segurança
+
+--- COLUNA: EMPRESA ---
+Sobre a Arvo
+Blog
+Carreiras
+Contato
+
+--- COLUNA: LEGAL ---
+Privacidade
+Termos de uso
+LGPD
+
+RODAPÉ:       © 2026 Arvo Inteligência em Saúde. Todos os direitos reservados.
+BADGES:       LGPD · ANS · TISS · ISO 27001
+
+================================================================
+FIM DO ARQUIVO
+================================================================

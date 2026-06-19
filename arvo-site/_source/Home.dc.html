@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    body { margin:0; background:#F0EFEB; -webkit-font-smoothing:antialiased; }
+    @keyframes arvoPulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.8);} }
+    @keyframes arvoMarquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    @keyframes arvoAurora { 0%{opacity:1;transform:scale(1) translateY(0);} 50%{opacity:0.85;transform:scale(1.04) translateY(-12px);} 100%{opacity:1;transform:scale(1) translateY(0);} }
+    @keyframes arvoProgress { 0%{width:0%;opacity:1;} 70%{width:85%;opacity:1;} 100%{width:100%;opacity:0;} }
+    @keyframes arvoLine { 0%{background-position:-40% 0;} 100%{background-position:140% 0;} }
+    .arvo-lift { transition: transform 0.2s, box-shadow 0.2s; }
+    .arvo-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(13,13,16,0.10); }
+    .arvo-proof:hover { animation-play-state: paused; }
+  </style>
+</helmet>
+
+<div style="font-family:'Space Grotesk',system-ui,sans-serif;background:#F0EFEB;color:#0D0D10;overflow-x:hidden;">
+
+  <dc-import name="Nav" active="home" hint-size="100%,68px"></dc-import>
+
+  <!-- HERO -->
+  <section style="min-height:100vh;background:url('assets/brand.jpg') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 90px;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 22%, rgba(144,43,41,0.40) 0%, transparent 65%);pointer-events:none;animation:arvoAurora 12s ease-in-out infinite alternate;"></div>
+    <div style="position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#FF4A2E;border:1px solid rgba(255,74,46,0.3);background:rgba(255,74,46,0.08);padding:7px 15px;border-radius:100px;margin-bottom:34px;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#FF4A2E;animation:arvoPulse 2s ease-in-out infinite;"></span>Integridade de pagamentos em saúde
+    </div>
+    <h1 style="position:relative;z-index:1;font-size:clamp(40px,5.4vw,70px);font-weight:700;color:#F0EFEB;line-height:1.02;letter-spacing:-0.035em;max-width:880px;margin:0 0 26px;">Transações precisas,<br /><em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#E5C8C5;font-weight:400;">economia imediata.</em></h1>
+    <p style="position:relative;z-index:1;font-size:clamp(16px,2.2vw,21px);font-weight:400;color:rgba(240,239,235,0.66);line-height:1.55;max-width:600px;margin:0 0 44px;">A IA da Arvo analisa 100% das contas médicas, identificando fraudes, erros e desperdícios com a precisão que a análise manual não alcança.</p>
+    <div style="position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">
+      <a href="#contato" style="font-size:15px;font-weight:600;color:#F0EFEB;background:#902B29;border:none;padding:15px 30px;border-radius:11px;cursor:pointer;text-decoration:none;letter-spacing:-0.01em;" onMouseEnter="{{ heroBtnIn }}" onMouseLeave="{{ heroBtnOut }}">Solicitar demonstração</a>
+      <a href="#como-funciona" style="font-size:15px;font-weight:500;color:rgba(240,239,235,0.72);background:rgba(240,239,235,0.06);border:1px solid rgba(240,239,235,0.14);padding:15px 30px;border-radius:11px;cursor:pointer;text-decoration:none;letter-spacing:-0.01em;">Como funciona →</a>
+    </div>
+  </section>
+
+  <!-- PROOF STRIP -->
+  <div style="background:#F0EFEB;border-top:1px solid rgba(13,13,16,0.08);border-bottom:1px solid rgba(13,13,16,0.08);padding:34px 0 38px;display:flex;flex-direction:column;align-items:center;gap:26px;width:100%;overflow:hidden;">
+    <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B6B72;text-align:center;">Confiado por operadoras em todo o Brasil</span>
+    <div style="width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);mask-image:linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);">
+      <div class="arvo-proof" style="display:flex;align-items:center;gap:40px;width:max-content;animation:arvoMarquee 26s linear infinite;">
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Cemig Saúde</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Central Nacional Unimed</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Athena Saúde</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Saúde Petrobras</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Vivest</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Abertta Saúde</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Seguros Unimed</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Cemig Saúde</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Central Nacional Unimed</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Athena Saúde</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Saúde Petrobras</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Vivest</span>
+        <span style="font-size:12px;font-weight:700;color:rgba(13,13,16,0.4);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(13,13,16,0.05);border:1px solid rgba(13,13,16,0.08);border-radius:9px;padding:0 22px;">Abertta Saúde</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section id="resultados" style="background:#0D0D10;background-image:radial-gradient(ellipse 80% 70% at 50% 50%, rgba(144,43,41,0.18) 0%, transparent 65%);padding:90px 40px;">
+    <div style="max-width:1160px;margin:0 auto 44px;font-size:clamp(16px,1.6vw,20px);font-weight:500;color:#F0EFEB;letter-spacing:-0.01em;line-height:1.4;">O desperdício em saúde é sistêmico. E recuperável.</div>
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="padding:46px 38px;background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(240,239,235,0.10);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);">
+        <div style="font-size:clamp(36px,5vw,58px);font-weight:700;letter-spacing:-0.04em;color:#F0EFEB;line-height:1;margin-bottom:12px;">R$<span style="color:#FF4A2E;">34bi</span></div>
+        <div style="font-size:15px;font-weight:500;color:#6B6B72;line-height:1.5;">perdidos por ano em erros, fraudes e abusos no setor</div>
+      </div>
+      <div style="padding:46px 38px;background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(240,239,235,0.10);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);">
+        <div style="font-size:clamp(36px,5vw,58px);font-weight:700;letter-spacing:-0.04em;color:#F0EFEB;line-height:1;margin-bottom:12px;">R$<span style="color:#FF4A2E;">84bi</span></div>
+        <div style="font-size:15px;font-weight:500;color:#6B6B72;line-height:1.5;">em valor de sinistro já processado pela Arvo</div>
+      </div>
+      <div style="padding:46px 38px;background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(240,239,235,0.10);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);">
+        <div style="font-size:clamp(36px,5vw,58px);font-weight:700;letter-spacing:-0.04em;color:#F0EFEB;line-height:1;margin-bottom:12px;"><span style="color:#FF4A2E;">+85%</span></div>
+        <div style="font-size:15px;font-weight:500;color:#6B6B72;line-height:1.5;">de precisão das críticas geradas pelos agentes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS / PILARES -->
+  <section id="como-funciona" style="padding:100px 40px;background:#F0EFEB;">
+    <div style="max-width:1160px;margin:0 auto;">
+      <div style="margin-bottom:64px;">
+        <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#902B29;margin-bottom:18px;">Diferenciais</span>
+        <h2 style="font-size:clamp(32px,4vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#0D0D10;max-width:680px;margin:0;">IA <em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#902B29;font-weight:400;">construída</em> para consistência, escala e explicabilidade</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div class="arvo-lift" style="background:#fff;border:1px solid rgba(13,13,16,0.07);border-radius:16px;padding:30px 26px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#6B6B72;margin-bottom:18px;">01</div>
+          <div style="width:42px;height:42px;background:rgba(144,43,41,0.08);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#902B29;fill:none;stroke-width:1.5;"><path d="M3 3h18v18H3zM9 9h6M9 12h6M9 15h4"/></svg></div>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#0D0D10;margin-bottom:10px;line-height:1.2;">Análise exaustiva, em qualquer escala</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.6;color:#6B6B72;">Avalia 100% das contas médicas, cruzando dados, regras de negócio e exceções com profundidade inalcançável na análise manual.</div>
+        </div>
+        <div class="arvo-lift" style="background:#fff;border:1px solid rgba(13,13,16,0.07);border-radius:16px;padding:30px 26px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#6B6B72;margin-bottom:18px;">02</div>
+          <div style="width:42px;height:42px;background:rgba(144,43,41,0.08);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#902B29;fill:none;stroke-width:1.5;"><path d="M9 12l2 2 4-4M5 12a7 7 0 1014 0A7 7 0 005 12z"/></svg></div>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#0D0D10;margin-bottom:10px;line-height:1.2;">Decisões consistentes e padronizadas</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.6;color:#6B6B72;">Identifica precedentes e compara casos similares, reduzindo variações e fortalecendo a segurança técnica da operação.</div>
+        </div>
+        <div class="arvo-lift" style="background:#fff;border:1px solid rgba(13,13,16,0.07);border-radius:16px;padding:30px 26px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#6B6B72;margin-bottom:18px;">03</div>
+          <div style="width:42px;height:42px;background:rgba(144,43,41,0.08);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#902B29;fill:none;stroke-width:1.5;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#0D0D10;margin-bottom:10px;line-height:1.2;">Detecção de padrões de risco</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.6;color:#6B6B72;">Mapeia comportamentos atípicos e correlações inesperadas que indicam risco, permitindo agir antes que a perda aconteça.</div>
+        </div>
+        <div class="arvo-lift" style="background:#fff;border:1px solid rgba(13,13,16,0.07);border-radius:16px;padding:30px 26px;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#6B6B72;margin-bottom:18px;">04</div>
+          <div style="width:42px;height:42px;background:rgba(144,43,41,0.08);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#902B29;fill:none;stroke-width:1.5;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#0D0D10;margin-bottom:10px;line-height:1.2;">Conformidade contratual e regulatória</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.6;color:#6B6B72;">Aplica automaticamente as regras específicas de cada operadora e rede, garantindo aderência e precisão técnica.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="agentes" style="background:#0D0D10;padding:100px 40px;">
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+      <div>
+        <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#902B29;margin-bottom:18px;">Smart Agents da Arvo</span>
+        <h2 style="font-size:clamp(32px,4vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#F0EFEB;margin:0;">Muito além de<br /><em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#E5C8C5;font-weight:400;">regras prontas.</em></h2>
+        <p style="font-size:17px;line-height:1.65;color:#6B6B72;max-width:520px;margin:20px 0 0;">Cada um dos +70 Smart Agents é especialista em um tipo de irregularidade, e todos atuam em paralelo.</p>
+        <ul style="list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;">
+          <li style="font-size:15px;color:#9A9AA0;line-height:1.55;padding-left:22px;position:relative;"><span style="position:absolute;left:0;color:#902B29;font-weight:700;">—</span>Enxergam o comportamento por trás da cobrança, não a guia isolada</li>
+          <li style="font-size:15px;color:#9A9AA0;line-height:1.55;padding-left:22px;position:relative;"><span style="position:absolute;left:0;color:#902B29;font-weight:700;">—</span>Analisam o histórico completo do paciente, não evento a evento</li>
+          <li style="font-size:15px;color:#9A9AA0;line-height:1.55;padding-left:22px;position:relative;"><span style="position:absolute;left:0;color:#902B29;font-weight:700;">—</span>Aprendem com cada desfecho, se tornando mais precisos a cada análise</li>
+        </ul>
+      </div>
+      <div style="background:#1C1C22;border:1px solid rgba(240,239,235,0.07);border-radius:20px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(240,239,235,0.06);background:rgba(13,13,16,0.5);">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6B6B72;">Agentes · Rodando agora</span>
+          <div style="display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#FF4A2E;border:1px solid rgba(255,74,46,0.3);background:rgba(255,74,46,0.1);padding:3px 9px;border-radius:100px;"><span style="width:5px;height:5px;border-radius:50%;background:#FF4A2E;animation:arvoPulse 1.5s ease-in-out infinite;"></span>LIVE</div>
+        </div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,74,46,0.04);border:1px solid rgba(255,74,46,0.3);border-radius:10px;position:relative;overflow:hidden;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FF4A2E;flex-shrink:0;animation:arvoPulse 1s infinite;"></div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#F0EFEB;">Agente Pertinência de Materiais</div><div style="font-size:11px;color:#6B6B72;margin-top:2px;">Verificando comportamento histórico · 1.284 contas</div></div>
+            <div style="position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#902B29,#FF4A2E);border-radius:0 2px 2px 0;animation:arvoProgress 3s ease-in-out infinite;animation-delay:0s;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(144,43,41,0.06);border:1px solid rgba(144,43,41,0.4);border-radius:10px;position:relative;overflow:hidden;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#902B29;flex-shrink:0;animation:arvoPulse 1.5s infinite;"></div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#F0EFEB;">Agente Sobreposição de Procedimentos</div><div style="font-size:11px;color:#6B6B72;margin-top:2px;">Cruzando cobrança simultânea na mesma fatura</div></div>
+            <div style="position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#902B29,#FF4A2E);border-radius:0 2px 2px 0;animation:arvoProgress 3s ease-in-out infinite;animation-delay:0.8s;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,74,46,0.04);border:1px solid rgba(255,74,46,0.3);border-radius:10px;position:relative;overflow:hidden;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FF4A2E;flex-shrink:0;animation:arvoPulse 1s infinite;"></div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#F0EFEB;">Agente Reexecução de SADT</div><div style="font-size:11px;color:#6B6B72;margin-top:2px;">Analisando tempo de reexecução × TUSS</div></div>
+            <div style="position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#902B29,#FF4A2E);border-radius:0 2px 2px 0;animation:arvoProgress 3s ease-in-out infinite;animation-delay:1.6s;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(240,239,235,0.03);border:1px solid rgba(240,239,235,0.06);border-radius:10px;opacity:0.5;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#2F7D5B;flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:#F0EFEB;">Agente Adequação ao Rol ANS</div><div style="font-size:11px;color:#6B6B72;margin-top:2px;">Concluído · 12 flags gerados</div></div>
+          </div>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid rgba(240,239,235,0.06);display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:11px;color:#6B6B72;font-weight:500;">Total evitado hoje</span>
+          <span style="font-size:13px;font-weight:700;color:#FF4A2E;">R$ 847.320</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRAÇÃO -->
+  <section style="padding:100px 40px;background:#F0EFEB;">
+    <div style="max-width:1160px;margin:0 auto;">
+      <div style="margin-bottom:64px;">
+        <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#902B29;margin-bottom:18px;">Integração</span>
+        <h2 style="font-size:clamp(32px,4vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#0D0D10;margin:0;">Resultados em <em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#902B29;font-weight:400;">semanas,</em><br />sem trocar de <em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#902B29;font-weight:400;">sistema.</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;">
+        <div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#902B29;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#F0EFEB;margin-bottom:26px;">01</div>
+          <div style="font-size:19px;font-weight:600;color:#0D0D10;letter-spacing:-0.02em;line-height:1.2;margin-bottom:12px;">Integração plug &amp; play</div>
+          <div style="font-size:15px;color:#6B6B72;line-height:1.65;">Conexão direta ao ERP da operadora, com suporte dedicado ao cliente.</div>
+        </div>
+        <div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#902B29;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#F0EFEB;margin-bottom:26px;">02</div>
+          <div style="font-size:19px;font-weight:600;color:#0D0D10;letter-spacing:-0.02em;line-height:1.2;margin-bottom:12px;">Imersão na operação</div>
+          <div style="font-size:15px;color:#6B6B72;line-height:1.65;">Os Smart Agents são calibrados às regras, contratos e particularidades da sua operação.</div>
+        </div>
+        <div>
+          <div style="width:44px;height:44px;border-radius:50%;background:#902B29;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#F0EFEB;margin-bottom:26px;">03</div>
+          <div style="font-size:19px;font-weight:600;color:#0D0D10;letter-spacing:-0.02em;line-height:1.2;margin-bottom:12px;">Economia em semanas</div>
+          <div style="font-size:15px;color:#6B6B72;line-height:1.65;">A análise em escala identifica pagamentos indevidos e gera economia desde as primeiras semanas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="padding:100px 40px;background:#0D0D10;background-image:radial-gradient(ellipse 80% 70% at 50% 50%, rgba(144,43,41,0.15) 0%, transparent 65%);">
+    <div style="max-width:1160px;margin:0 auto;">
+      <div style="margin-bottom:52px;">
+        <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#902B29;margin-bottom:18px;">A opinião de quem usa</span>
+        <h2 style="font-size:clamp(32px,4vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#F0EFEB;margin:0;">O que dizem as <em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#E5C8C5;font-weight:400;">lideranças</em><br />do setor.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(240,239,235,0.10);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);">
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(144,43,41,0.35);"><img src="https://cdn.prod.website-files.com/63c08b822401871f2e814ff1/69a9d73195df97c517d49970_anderson%20ferreira.png" alt="Anderson Ferreira" style="width:100%;height:100%;object-fit:cover;object-position:center top;" /></div><div><div style="font-size:14px;font-weight:700;color:#F0EFEB;">Anderson Ferreira</div><div style="font-size:12px;color:#6B6B72;line-height:1.45;margin-top:3px;">Diretor Presidente<br />Cemig</div></div></div>
+          <p style="font-size:15px;line-height:1.65;color:rgba(240,239,235,0.72);border-top:1px solid rgba(240,239,235,0.07);padding-top:24px;margin:0;">Com o apoio da tecnologia da Arvo, a Cemig tem colhido resultados relevantes com aumento expressivo no custo evitado, alcançando o primeiro nível de economia em apenas 15 dias.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(240,239,235,0.10);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);">
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(144,43,41,0.35);"><img src="https://cdn.prod.website-files.com/63c08b822401871f2e814ff1/68e43e20af43834559c69a7a_Regina.png" alt="Regina Mello" style="width:100%;height:100%;object-fit:cover;object-position:center top;" /></div><div><div style="font-size:14px;font-weight:700;color:#F0EFEB;">Regina Mello</div><div style="font-size:12px;color:#6B6B72;line-height:1.45;margin-top:3px;">Gerente Executiva de Saúde<br />Vivest</div></div></div>
+          <p style="font-size:15px;line-height:1.65;color:rgba(240,239,235,0.72);border-top:1px solid rgba(240,239,235,0.07);padding-top:24px;margin:0;">As inteligências da Arvo se conectam a outros processos e sistemas, tornando a jornada de auditoria muito mais eficiente. O resultado foi muito além do apontamento de glosas.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(240,239,235,0.10);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.25);">
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(144,43,41,0.35);"><img src="https://cdn.prod.website-files.com/63c08b822401871f2e814ff1/68e43e201b959a671f882aef_PJ.png" alt="Paulo Jorge Cardoso" style="width:100%;height:100%;object-fit:cover;object-position:center top;" /></div><div><div style="font-size:14px;font-weight:700;color:#F0EFEB;">Paulo Jorge Cardoso</div><div style="font-size:12px;color:#6B6B72;line-height:1.45;margin-top:3px;">Diretor Técnico<br />Athena Saúde</div></div></div>
+          <p style="font-size:15px;line-height:1.65;color:rgba(240,239,235,0.72);border-top:1px solid rgba(240,239,235,0.07);padding-top:24px;margin:0;">A grande diferença da Arvo está no resultado: além de ampliar o número de glosas, destaca-se a capacidade de sustentá-las com justificativas técnicas consistentes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTATO -->
+  <section id="contato" style="padding:100px 40px;background:#F0EFEB;">
+    <div style="max-width:1160px;margin:0 auto;background:#0D0D10;border-radius:24px;padding:72px 60px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:56px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:55%;height:100%;background:radial-gradient(ellipse 70% 80% at 0% 50%, rgba(144,43,41,0.4) 0%, transparent 70%);pointer-events:none;"></div>
+      <div style="position:relative;z-index:1;">
+        <h2 style="font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-0.03em;color:#F0EFEB;line-height:1.1;margin:0;">Transforme ruído<br />em <em style="font-style:italic;font-family:'Playfair Display',Georgia,serif;color:#E5C8C5;font-weight:400;">decisão.</em></h2>
+        <p style="font-size:15px;color:#6B6B72;margin:14px 0 0;max-width:440px;line-height:1.6;">Fale com um especialista e veja o potencial de economia identificado pela Arvo na sua operação.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;position:relative;z-index:1;flex-shrink:0;">
+        <a href="https://wa.me/5511936196457?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Arvo!" target="_blank" rel="noopener" style="font-size:15px;font-weight:600;color:#F0EFEB;background:#902B29;border:none;padding:16px 32px;border-radius:11px;cursor:pointer;white-space:nowrap;text-decoration:none;" onMouseEnter="{{ heroBtnIn }}" onMouseLeave="{{ heroBtnOut }}">Solicitar demonstração</a>
+        <span style="font-size:12px;color:#6B6B72;">Sem compromisso · Resposta em até 24h</span>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      heroBtnIn: (e) => { e.currentTarget.style.background = '#a83230'; },
+      heroBtnOut: (e) => { e.currentTarget.style.background = '#902B29'; },
+    };
+  }
+}
+</script>
+</body>
+</html>
